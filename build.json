@@ -1,0 +1,52 @@
+{
+  "pages": 10,
+  "projects": [
+    {
+      "slug": "esg-agent",
+      "route": "/work/esg-agent/",
+      "capabilities": [
+        "c1"
+      ]
+    },
+    {
+      "slug": "frhythom",
+      "route": "/work/frhythom/",
+      "capabilities": [
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "slug": "streamwise",
+      "route": "/work/streamwise/",
+      "capabilities": [
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "slug": "podcast",
+      "route": "/work/podcast/",
+      "capabilities": [
+        "c6"
+      ]
+    },
+    {
+      "slug": "thesis",
+      "route": "/work/thesis/",
+      "capabilities": [
+        "c5"
+      ]
+    }
+  ],
+  "assets": [
+    "aria",
+    "covers",
+    "css",
+    "docs",
+    "fonts",
+    "js"
+  ]
+}

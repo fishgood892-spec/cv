@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Home — project library shelf
+   A draggable 3D shelf on the home page. The archive-grid at /work/ remains
+   the full, filterable index; every cover here links to its case study.
+   ========================================================================== */
+.vhs,
+.vhs-detail {
+  --lib-paper: #f1f1ee;
+  --lib-acc: #111214;
+  --lib-lime: #ccfa46;
+  --lib-muted: #70706d;
+  /* Smooth from a 360 px phone to a wide desktop; never a tiny shelf on tablets. */
+  --H: clamp(220px, min(68vw, 50vh), 460px);
+  --lib-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+.vhs {
+  position: relative;
+  height: calc(var(--H) + 270px);
+  background: var(--lib-paper);
+  overflow: hidden;
+  user-select: none;
+  outline-offset: -3px;
+}
+
+/* Hide the empty, JS-built shelf until its first frame is measured. */
+.js .vhs { visibility: hidden; }
+.js .vhs.vhs-ready { visibility: visible; }
+
+.vhs button,
+.vhs-detail button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--lib-acc);
+}
+
+.vhs-side {
+  position: absolute;
+  top: 40px;
+  writing-mode: vertical-rl;
+  font-weight: 900;
+  font-size: min(20vw, calc(var(--H) * .42));
+  line-height: 1;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: radial-gradient(circle, rgba(17, 18, 20, .28) 0 36%, transparent 40%);
+  background-size: 4px 4px;
+}
+.vhs-side.l { left: 2vw; }
+.vhs-side.r { right: 2vw; }
+
+.vhs-shelf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--H) + 100px);
+  perspective: 1400px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.vhs-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+}
+
+.vhs-tape {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.vhs-face {
+  position: absolute;
+  top: calc(var(--H) / -2);
+  height: var(--H);
+  backface-visibility: hidden;
+  background-size: 100% 100%;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.vhs-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0d0b08;
+  opacity: var(--shade, 0);
+}
+
+.vhs-face.sp {
+  width: var(--ws);
+  left: calc(var(--ws) / -2);
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+.vhs-face.cv {
+  width: var(--d);
+  left: calc(var(--d) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
+  box-shadow: 0 34px 60px -30px rgba(20, 16, 10, .6);
+}
+
+.vhs .vhs-play {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink, #111214);
+  border-radius: 50%;
+  background: var(--lib-lime);
+  color: var(--lib-acc);
+  box-shadow: 0 10px 26px rgba(17, 18, 20, .16);
+  transform: scale(0);
+  z-index: 5000;
+}
+
+.vhs-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--H) + 112px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+  color: var(--lib-acc);
+}
+
+.vhs-cap .ln {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: min(74vw, 640px);
+  text-align: center;
+}
+
+.vhs-cap .ln > span { display: block; }
+.vhs-cap .ln > span + span { position: absolute; inset: 0; }
+.vhs-cap .t { font-size: clamp(22px, 3vw, 40px); font-weight: 650; line-height: 1.25; letter-spacing: -.035em; }
+.vhs-cap .s { font-size: 12px; letter-spacing: .13em; color: var(--lib-muted); font-weight: 500; }
+.vhs-cap .y { font-size: 12.5px; color: #73736e; }
+
+.vhs .vhs-arrow {
+  position: absolute;
+  top: calc(var(--H) + 112px);
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+.vhs-arrow.l { left: max(8px, calc(50% - 390px)); }
+.vhs-arrow.r { right: max(8px, calc(50% - 390px)); }
+.vhs .vhs-arrow { border-radius: 50%; transition: background-color .25s, color .25s; }
+.vhs .vhs-arrow:hover { background: var(--lib-lime); color: var(--ink, #111214); }
+
+.vhs-time {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+  bottom: 44px;
+  height: 1px;
+  background: rgba(17, 18, 20, .25);
+}
+
+.vhs .vhs-time button {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 12px 2px 4px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.vhs .vhs-time button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 13px;
+  background: var(--lib-acc);
+}
+
+.vhs-time .dot {
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--lib-lime);
+  border: 1.5px solid var(--lib-acc);
+  box-shadow: 0 0 0 3px rgba(204, 250, 70, .26);
+}
+.vhs .vhs-time button[aria-current="true"] { font-weight: 700; }
+
+/* Full-screen project dossier, revealed from the active cover. */
+.vhs-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(204, 250, 70, .30), transparent 25%),
+    #fafaf8;
+  color: var(--lib-acc);
+  visibility: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  padding: 72px 6vw 40px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+}
+
+.vhs-detail.show { visibility: visible; }
+.vhs-detail:focus { outline: none; }
+
+.vhs-detail .vhs-close {
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid rgba(17, 18, 20, .22);
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: rgba(255, 255, 255, .72) !important;
+  transition: background-color .25s, border-color .25s;
+}
+.vhs-detail .vhs-close:hover { background: var(--lib-lime) !important; border-color: transparent; }
+
+.vhs-detail .txt {
+  align-self: center;
+  display: grid;
+  gap: 14px;
+  max-width: 540px;
+  min-width: 0;
+}
+
+.vhs-detail h3 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 1.2;
+  color: var(--lib-acc);
+  overflow-wrap: anywhere;
+}
+
+.vhs-detail p,
+.vhs-detail ul { margin: 0; }
+.vhs-detail ul { padding-left: 1.2em; list-style: disc; line-height: 1.8; }
+.vhs-detail .k,
+.vhs-detail .m { font-size: 12.5px; letter-spacing: .07em; color: var(--lib-muted); }
+.vhs-detail .k { color: var(--lib-acc); font-weight: 600; }
+
+.vhs-detail .go {
+  justify-self: start;
+  border: 1px solid var(--lib-acc);
+  border-radius: 999px;
+  background: var(--lib-acc);
+  color: #fff;
+  padding: 13px 23px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .25s, background-color .25s, color .25s;
+}
+.vhs-detail .go:hover { transform: translateY(-2px); background: var(--lib-lime); color: var(--lib-acc); }
+
+.vhs-detail svg {
+  align-self: center;
+  justify-self: center;
+  height: min(76vh, 100%);
+  max-width: 100%;
+}
+
+/* Fine-pointer helper: a ring that becomes the “open” control over the front cover. */
+.vhs-cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  margin: -29px;
+  border: 1.5px solid #141414;
+  border-radius: 50%;
+  z-index: 998;
+  pointer-events: none;
+  display: none;
+  place-items: center;
+  font-size: 12px;
+  color: transparent;
+  transition: width .3s, height .3s, margin .3s, background .3s;
+}
+
+.vhs-cur.open {
+  width: 96px;
+  height: 96px;
+  margin: -48px;
+  background: var(--lib-lime, #ccfa46);
+  border-color: var(--lib-lime, #ccfa46);
+  color: var(--lib-acc, #111214);
+  font-weight: 650;
+}
+
+.vhs-modal-open,
+.vhs-modal-open body { overflow: hidden; }
+
+.vhs-noscript {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  padding-block: 8px 36px;
+}
+.vhs-noscript p { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.vhs-noscript a {
+  display: block;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  font-weight: 650;
+}
+.vhs-noscript a span { display: block; margin-top: 4px; color: var(--red); font-size: 12px; font-weight: 500; }
+html:not(.js) .vhs { display: none; }
+
+@media (pointer: fine) {
+  .vhs-shelf,
+  .vhs-face { cursor: none; }
+}
+
+@media (max-width: 767px) {
+  .vhs-side { opacity: .7; }
+  .vhs-arrow.l { left: 0; }
+  .vhs-arrow.r { right: 0; }
+  .vhs .vhs-time button { font-size: 0; width: 24px; height: 24px; }
+  .vhs-detail { grid-template-columns: 1fr; align-content: start; padding-inline: 6vw; }
+  .vhs-detail svg { order: -1; height: 40vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vhs-cur { transition: none; }
+}

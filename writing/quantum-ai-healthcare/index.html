@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子 AI 在医疗中的应用：机会、风险与研究方向｜余好 MIA</title>
+<meta name="description" content="余好 MIA 的研究文章：从医疗影像、药物研发、辅助诊断三类场景，分析量子计算与 AI 的机会、风险与产品判断，并附第三方参考论文出处。">
+
+<meta name="theme-color" content="#fafaf8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="量子 AI 在医疗中的应用：机会、风险与研究方向｜余好 MIA">
+<meta property="og:description" content="余好 MIA 的研究文章：从医疗影像、药物研发、辅助诊断三类场景，分析量子计算与 AI 的机会、风险与产品判断，并附第三方参考论文出处。">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=5">
+
+
+<link rel="stylesheet" href="../../assets/css/pages.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/js/site.js?v=6" defer></script>
+
+</head>
+<body class="inner page-article" id="top">
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner container-wide">
+    <a class="brand" href="../../index.html" aria-label="余好 MIA ✳ 首页"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-word">余好 <b>MIA</b></span></a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="../../index.html#capabilities">能力</a><a href="../../index.html#work">项目</a><a href="../../index.html#experience">经历</a><a href="../../index.html#about" aria-current="page">关于</a><a href="../../index.html#playbook">方法</a></nav>
+    <div class="header-actions">
+      <a class="resume-link" href="../../resume.pdf" target="_blank" rel="noopener" data-event="resume_open" data-source="header">下载简历 <span aria-hidden="true">↓</span></a>
+      <a class="pill pill-dark pill-small" href="mailto:yuhao20050928@outlook.com" data-event="email_click" data-source="header">发邮件 <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <nav aria-label="移动端导航"><a href="../../index.html#capabilities"><span>01</span>能力</a><a href="../../index.html#work"><span>02</span>项目</a><a href="../../index.html#experience"><span>03</span>经历</a><a href="../../index.html#about" aria-current="page"><span>04</span>关于</a><a href="../../index.html#playbook"><span>05</span>方法</a></nav>
+    <div class="mobile-nav-actions">
+      <a class="pill pill-dark" href="mailto:yuhao20050928@outlook.com">发邮件 ↗</a>
+      <a class="pill pill-soft" href="../../resume.pdf" target="_blank" rel="noopener">下载简历 PDF ↓</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="inner-page article-v2">
+  <header class="inner-hero article-hero-v2"><div class="container">
+    <nav class="breadcrumb" aria-label="面包屑"><a href="../../index.html">首页</a><i>/</i><a href="../../index.html#experience">经历与文章</a><i>/</i><span>量子 AI 医疗研究</span></nav>
+    <p class="eyebrow"><span>W</span> / WRITING · RESEARCH NOTE · 2025.11–2026.01</p>
+    <h1>量子 AI 在医疗中的应用：<br><span class="ink-soft">机会、风险与研究方向</span></h1>
+    <p class="inner-lead">量子计算不是万能加速器，AI 也不是自动医生。真正值得问的是：在哪些医疗场景里，两者结合能解决传统方法解决不了的问题？</p>
+    <div class="meta-pills"><span class="pill"><b>类型</b>独立研究整理 · 文章</span><span class="pill"><b>方法</b>公开案例 · 报道 · 实验数据</span><span class="pill"><b>组织</b>场景 → 技术路径 → 证据来源</span></div>
+  </div></header>
+  <div class="container article-layout-v2">
+    <article class="article-prose">
+      <p class="article-intro">这篇文章从三个最常被提及的医疗场景出发，把“量子计算 + AI 能带来什么”拆成机会、约束与下一步要验证的问题。研究过程整理了医疗影像、药物研发、辅助诊断等公开案例、新闻报道和实验数据，按应用场景、技术路径与证据来源归类，形成一份研究报告。</p>
+      <section><span class="article-no num">01</span><h2>先看场景，而不是先看技术</h2><p>技术叙事很容易从“量子比特更多了”“模型更大了”开始，但医疗问题从来不按技术热度发生。更合适的起点是：哪个环节成本最高、时间最长、错误代价最大，而且恰好能从此类计算中获益？</p>
+        <div class="article-scenes"><div><span class="num">A</span><h3>医疗影像</h3><p>影像重建、分割与特征识别面对高维数据。AI 可辅助识别与工作流优化；量子计算在特定优化与采样问题上具有理论潜力，但离广泛临床使用仍有距离。</p><em>要验证：是否真的改善诊断效率与可及性？</em></div><div><span class="num">B</span><h3>药物研发</h3><p>候选分子筛选与分子模拟计算量大、周期长。量子计算被期待用于模拟复杂分子，AI 用于候选生成、性质预测与流程优化，可能压缩早期发现的时间与成本。</p><em>要验证：结果能否在真实湿实验中复现？</em></div><div><span class="num">C</span><h3>辅助诊断与公共健康</h3><p>AI 的预测分析、风险分层与资源配置已有应用基础；量子优化可能改善复杂调度与组合问题，但数据质量、算法偏差与医生采纳同样关键。</p><em>要验证：临床决策是否因此更准确、更公平？</em></div></div>
+      </section>
+      <section><span class="article-no num">02</span><h2>机会不是一个“更快”，而是三个杠杆</h2><div class="article-levers"><div><b class="num">01</b><h3>算得动</h3><p>用更适合的表示方法处理分子、材料与复杂组合空间，突破经典计算的某些瓶颈。</p></div><div><b class="num">02</b><h3>试得少</h3><p>把实验设计、候选筛选与预测排序做得更好，减少无效试错的时间与资源。</p></div><div><b class="num">03</b><h3>用得上</h3><p>只有进入临床/公卫工作流，转化为可用建议、更低成本或更广覆盖，技术才真正创造价值。</p></div></div></section>
+      <section><span class="article-no num">03</span><h2>风险与边界：四个不能跳过的检查</h2><ol class="article-risks"><li><b>技术成熟度</b><span>量子硬件仍受噪声、纠错与规模限制；很多漂亮的结果仍停留在实验或模拟条件。</span></li><li><b>数据与隐私</b><span>医疗数据高度敏感。没有授权、脱敏与合规的数据流程，就没有可信的应用。</span></li><li><b>偏差与公平</b><span>数据代表性不足会把既有的医疗不平等写进模型，必须检查不同人群的表现。</span></li><li><b>临床与监管</b><span>“技术可行”不等于“临床有效”。需要真实世界验证、医生监督与明确的监管路径。</span></li></ol></section>
+      <section><span class="article-no num">04</span><h2>我会怎么把它放进产品判断</h2><p>一篇研究整理如果只罗列技术名词，很快会过时。更有用的沉淀是一个可复用的判断顺序：</p><div class="article-framework"><div><span>STEP 01</span><b>场景价值</b><small>痛点是否足够大？谁受益？</small></div><i>→</i><div><span>STEP 02</span><b>技术匹配</b><small>AI / 量子各自解决哪一段？</small></div><i>→</i><div><span>STEP 03</span><b>证据质量</b><small>实验数据、案例还是推断？</small></div><i>→</i><div><span>STEP 04</span><b>合规与成本</b><small>数据能否用？落地是否划算？</small></div></div><p class="article-conclusion">我的结论不是“某项技术即将颠覆医疗”，而是：先把场景、证据与边界摆清楚，再谈技术能走到哪一步。这也是我在 ESG、商业测算和实证研究里反复练习的同一件事——口径先行，结论有据。</p></section>
+      <section class="reference"><h2>参考来源与作者说明</h2><p>本页是余好基于公开资料独立完成的研究整理文章，不是同行评议期刊论文，也不将外部作者的研究署名为个人发表。主要参考：<cite>Njei, T. T., Oluyemo, T. D., Owoyomi, O. I., Olatunde, V. R., Odetoran, A., &amp; Ilori, G. J. (2025). Quantum computing and AI in drug discovery and public health: Accelerating breakthroughs for global healthcare challenge. World Journal of Advanced Research and Reviews, 26(01), 3009–3016.</cite> <a href="https://doi.org/10.30574/wjarr.2025.26.1.1102" target="_blank" rel="noopener noreferrer">DOI: 10.30574/wjarr.2025.26.1.1102 ↗</a></p><p class="reference-note">原文为第三方发表的开放获取论文，只作为阅读与研究参考；本文未使用任何未公开医疗数据，也不构成医疗或投资建议。</p></section>
+    </article>
+    <aside class="article-side-v2"><div class="article-fact"><p class="mini-label">研究过程 / PROCESS</p><h3>把资料变成一张可追溯的图</h3><ol><li><span>01</span>收集公开案例、新闻报道、实验数据</li><li><span>02</span>按应用场景拆分：影像 / 药物 / 诊断</li><li><span>03</span>按技术路径与证据来源交叉归类</li><li><span>04</span>比较机会、风险与研究方向，形成报告</li></ol></div><a class="article-back" href="../../work/esg-agent/method/index.html">延伸阅读 <span>ESG 验收方法页 ↗</span></a><a class="article-back" href="../../index.html#experience">← 回到经历与全部项目</a></aside>
+  </div></main>
+
+<footer class="site-footer" id="contact" aria-label="联系与站点信息">
+  <div class="container footer-inner">
+    
+    <p class="footer-lead">商业分析、产品、运营、数据或研究相关实习机会，期待发送岗位信息或交流想法。</p>
+    <div class="footer-actions">
+      <a class="pill pill-dark pill-large" href="mailto:yuhao20050928@outlook.com" data-event="email_click" data-source="footer">发邮件 <span aria-hidden="true">↗</span></a>
+      <button class="pill pill-soft pill-large" type="button" data-copy-email><span>复制邮箱</span></button>
+      <a class="text-link" href="../../resume.pdf" target="_blank" rel="noopener">下载简历 PDF <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="footer-bottom">
+      <a class="brand footer-brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-word">余好 <b>MIA</b></span></a>
+      <p>© 2026 余好 MIA · 厦门大学马来西亚分校 · 会计学</p>
+      <div class="footer-links"><a href="../../index.html#capabilities">能力</a><a href="../../index.html#work">项目</a><a href="../../index.html#experience">经历</a><a href="../../index.html#about">关于</a><a href="../../index.html#playbook">方法</a><a href="../../resume.pdf" target="_blank" rel="noopener">简历</a></div>
+      <a class="to-top" href="../../index.html#top" aria-label="回到页面顶部">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
