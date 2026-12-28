@@ -17,7 +17,7 @@
   var N = EYES.length - 1, REST = 32;
   var TURN_MIN = 0, TURN_MAX = 98;             // keep both eyes readable at the far right
   var PIVOT_X = 935, PIVOT_Y = 718, BLEED = 34; // hidden lower bleed prevents a cut edge while leaning
-  const offline = true; // build-direct selects per-image data URL wrappers.
+  const offline = false; // build-direct selects per-image data URL wrappers.
   const LIMIT = 24, PARALLEL = 3;
   const bitmaps = new Map(), pending = new Set(), failed = new Set();
   let back = null, revealStart = 0, pausedAt = 0, raf = 0, active = false;
